@@ -333,3 +333,7 @@ returned as distinct errors.
 Do not use MacIMEKit in a sandboxed application, a Mac App Store submission, or
 software that requires only documented Apple APIs. Review each macOS update
 before shipping the private protocol to end users.
+
+## License
+
+MacIMEKit is available under the [MIT License](LICENSE).
