@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Swift formatting
+        run: xcrun swift-format lint --strict --recursive Sources Tests Package.swift
+
+      - name: Run package tests
+        run: swift test
+
+      - name: Run injected-transport C tests
+        run: .build/debug/MacIMEKitCDeterministicTests
+
+      - name: Build release CLI
+        run: swift build -c release --product macime
